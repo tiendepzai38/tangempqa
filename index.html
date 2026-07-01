@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PQA Bị Gay Lâu Năm</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            min-width: 400px;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .counter {
+            font-size: 48px;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 20px 0;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            margin: 10px 0;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result {
+            font-size: 32px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-top: 25px;
+            padding: 20px;
+            background: #fde8e8;
+            border-radius: 15px;
+            display: none;
+            animation: popIn 0.5s ease;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .sub-text {
+            color: #888;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes rainbow {
+            0% { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+            20% { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+            40% { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+            60% { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+            80% { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+            100% { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        }
+
+        .result.rainbow {
+            animation: rainbow 3s ease infinite, popIn 0.5s ease;
+        }
+
+        .reset-btn {
+            background: #95a5a6;
+            margin-top: 10px;
+            font-size: 14px;
+            padding: 10px 30px;
+            width: auto;
+            display: inline-block;
+        }
+
+        .reset-btn:hover {
+            background: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Click để kiểm tra</h1>
+        
+        <div class="counter" id="counter">0</div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <button class="btn" id="mainBtn" onclick="handleClick()">
+            👆 Nhấn vào đây
+        </button>
+
+        <div class="result" id="result">
+            🏳️‍🌈 PQA Bị Gay Lâu Năm 🏳️‍🌈
+        </div>
+
+        <button class="btn reset-btn" onclick="resetGame()" style="display: none;" id="resetBtn">
+            🔄 Chơi lại
+        </button>
+
+        <div class="sub-text" id="subText">Nhấn 15 lần để biết sự thật</div>
+    </div>
+
+    <script>
+        let count = 0;
+        const MAX_CLICKS = 15;
+
+        function handleClick() {
+            if (count >= MAX_CLICKS) return;
+
+            count++;
+            updateUI();
+
+            if (count === MAX_CLICKS) {
+                showResult();
+            }
+        }
+
+        function updateUI() {
+            // Cập nhật số đếm
+            document.getElementById('counter').textContent = count;
+
+            // Cập nhật thanh tiến trình
+            const progress = (count / MAX_CLICKS) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            // Cập nhật sub text
+            const remaining = MAX_CLICKS - count;
+            const subText = document.getElementById('subText');
+            if (remaining > 0) {
+                subText.textContent = `Còn ${remaining} lần nhấn nữa`;
+            } else {
+                subText.textContent = '🎉 Đã hoàn thành!';
+            }
+
+            // Đổi màu số đếm
+            const counter = document.getElementById('counter');
+            if (count >= 10) {
+                counter.style.color = '#f39c12';
+            }
+            if (count >= 13) {
+                counter.style.color = '#e74c3c';
+            }
+        }
+
+        function showResult() {
+            // Vô hiệu hóa nút chính
+            const btn = document.getElementById('mainBtn');
+            btn.disabled = true;
+            btn.textContent = '✅ Đã hoàn thành';
+
+            // Hiện kết quả
+            const result = document.getElementById('result');
+            result.classList.add('show', 'rainbow');
+
+            // Hiện nút reset
+            document.getElementById('resetBtn').style.display = 'inline-block';
+
+            // Tạo hiệu ứng pháo hoa nhẹ (confetti)
+            createCelebration();
+        }
+
+        function resetGame() {
+            count = 0;
+            
+            // Reset UI
+            document.getElementById('counter').textContent = '0';
+            document.getElementById('counter').style.color = '#764ba2';
+            document.getElementById('progressFill').style.width = '0%';
+            
+            // Reset nút chính
+            const btn = document.getElementById('mainBtn');
+            btn.disabled = false;
+            btn.textContent = '👆 Nhấn vào đây';
+            
+            // Ẩn kết quả
+            const result = document.getElementById('result');
+            result.classList.remove('show', 'rainbow');
+            
+            // Ẩn nút reset
+            document.getElementById('resetBtn').style.display = 'none';
+            
+            // Reset sub text
+            document.getElementById('subText').textContent = 'Nhấn 15 lần để biết sự thật';
+        }
+
+        function createCelebration() {
+            // Tạo hiệu ứng confetti đơn giản
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.cssText = `
+                        position: fixed;
+                        width: 10px;
+                        height: 10px;
+                        background: ${colors[Math.floor(Math.random() * colors.length)]};
+                        left: ${Math.random() * 100}vw;
+                        top: -10px;
+                        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+                        pointer-events: none;
+                        z-index: 9999;
+                        transition: all 2s ease;
+                    `;
+                    document.body.appendChild(confetti);
+                    
+                    // Rơi xuống
+                    setTimeout(() => {
+                        confetti.style.transform = `translateY(${window.innerHeight + 20}px) rotate(${Math.random() * 720}deg)`;
+                        confetti.style.opacity = '0';
+                    }, 50);
+                    
+                    // Xóa sau khi rơi xong
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 2100);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
